@@ -1,0 +1,154 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>GTX FIRAS OFFICIEL — Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+    :root{
+      --blue:#00b7ff;
+      --dark:#000814;
+      --card:#0a0e1a;
+    }
+    body{
+      font-family:Inter,system-ui,Arial;
+      background:linear-gradient(180deg,#001b33 0%, #000814 100%);
+      color:#eaf2ff;
+      margin:0;
+      padding:0;
+      min-height:100vh;
+    }
+    header{padding:28px;text-align:center}
+    .hero{
+      max-width:980px;
+      margin:14px auto;
+      padding:28px;
+      border-radius:16px;
+      background:rgba(255,255,255,0.02);
+      backdrop-filter:blur(6px);
+      position:relative;
+      overflow:hidden;
+    }
+    h1{
+      font-size:42px;
+      margin:0;
+      color:var(--blue);
+      font-weight:800;
+      text-shadow:0 0 10px #00b7ff;
+    }
+    .logo{
+      width:100px;
+      height:100px;
+      border-radius:50%;
+      object-fit:cover;
+      box-shadow:0 0 20px #00b7ff;
+    }
+    .subtitle{
+      color:#bcd9ff;
+      opacity:0.95;
+      margin-top:6px;
+      font-size:14px;
+    }
+    .grid{display:flex;gap:18px;margin-top:18px;flex-wrap:wrap}
+    .card{
+      flex:1;
+      min-width:260px;
+      background:rgba(255,255,255,0.03);
+      padding:16px;
+      border-radius:10px;
+      box-shadow:0 0 10px rgba(0,183,255,0.2);
+    }
+    input,button{
+      padding:8px 10px;
+      margin:6px 0;
+      border-radius:8px;
+      border:0;
+    }
+    button{
+      background:var(--blue);
+      color:#001;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow:0 0 10px #00b7ff;
+    }
+    pre{
+      background:rgba(0,0,0,0.3);
+      padding:12px;
+      border-radius:8px;
+      color:#aef;
+      max-height:260px;
+      overflow:auto;
+    }
+    .bubbles{position:absolute;inset:0;pointer-events:none}
+    .bubble{
+      position:absolute;
+      border-radius:999px;
+      background:rgba(255,255,255,0.06);
+      box-shadow:0 6px 20px rgba(0,120,255,0.15);
+      animation:rise linear infinite;
+    }
+    .bubble.small{width:30px;height:30px;left:10%;bottom:-20px;animation-duration:9s;animation-delay:0s}
+    .bubble.med{width:60px;height:60px;left:45%;bottom:-30px;animation-duration:12s;animation-delay:2s}
+    .bubble.big{width:120px;height:120px;left:75%;bottom:-40px;animation-duration:16s;animation-delay:4s}
+    @keyframes rise{
+      0%{transform:translateY(0) scale(0.9);opacity:0.6}
+      50%{opacity:0.9}
+      100%{transform:translateY(-120vh) scale(1.2);opacity:0}
+    }
+    @media (max-width:720px){
+      h1{font-size:26px}
+      .logo{width:70px;height:70px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;">
+        <img src="logo.png" alt="GTX Logo" class="logo"/>
+        <div>
+          <h1>GTX FIRAS OFFICIEL</h1>
+          <div class="subtitle">لوحة التحكم الرسمية — الكود: <strong>GTX FIRAS OFFICIEL</strong> | الباسورد: <strong>bot level V3</strong></div>
+        </div>
+      </div>
+
+      <div class="bubbles">
+        <div class="bubble small"></div>
+        <div class="bubble med"></div>
+        <div class="bubble big"></div>
+      </div>
+
+      <div class="grid" style="margin-top:20px">
+        <div class="card" style="flex:2">
+          <h3>تسجيل / عرض ملف</h3>
+          <input id="userId" placeholder="User ID" />
+          <input id="username" placeholder="Username (optional)" />
+          <div style="display:flex;gap:8px">
+            <button onclick="register()">تسجيل</button>
+            <button onclick="loadProfile()">عرض البروفايل</button>
+          </div>
+          <pre id="profileOut">لا يوجد بيانات بعد</pre>
+        </div>
+
+        <div class="card">
+          <h3>لوحة المطور</h3>
+          <input id="devUser" placeholder="GTX FIRAS OFFICIEL" />
+          <input id="devPass" placeholder="bot level V3" type="password" />
+          <button onclick="devLogin()">دخول المطور</button>
+
+          <div style="margin-top:8px">
+            <!-- 🔹 تم التبديل هنا -->
+            <input id="partnerKey" placeholder="User ID" />
+            <input id="targetLevel" placeholder="target level" value="80" />
+            <button onclick="setLevel()">رفع مستوى</button>
+          </div>
+
+          <pre id="adminLogs">لا توجد سجلات بعد</pre>
+        </div>
+      </div>
+    </div>
+  </header>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
